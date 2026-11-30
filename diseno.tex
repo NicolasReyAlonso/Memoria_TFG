@@ -125,7 +125,7 @@ web, lo que garantiza reproducibilidad multiplataforma (RNF-02). Existe
 además un \texttt{api\_gateway} Traefik para escenarios de
 microservicios y un mecanismo de descubrimiento de servicios externos a
 través del mismo sistema. Adicionalmente, se usó un sistema NGINX para
-manejar al principio del desarrollo la división en micronucleos y microservicios, 
+manejar al principio del desarrollo la división en micronúcleos y microservicios, 
 aunque finalmente se optó por la utilización de traefik debido a sus capacidades
 de descubrimiento dinámicas.
 
@@ -231,7 +231,7 @@ aplicación FastAPI.
 \node[note, right=0.7cm of mappers] (map-n) {polimorfismo y versionado (Continuum)};
 
 \node[flow, below=1.1cm of mappers] (tbl) {%
-  \texttt{create\_tables()} \quad \footnotesize\textit{(si no estan creadas)}%
+  \texttt{create\_tables()} \quad \footnotesize\textit{(si no están creadas)}%
 };
 
 \node[flow, below=1.1cm of tbl] (seed) {\texttt{emit\_on\_seed(db)}};
@@ -420,7 +420,7 @@ Cada entidad de dominio hereda de ella y queda asociada a un
 homogéneo de entidades heterogéneas: anotaciones, ACL y colecciones pueden
 referirse a ``cualquier objeto funcional'' sin conocer su clase concreta. La
 figura~\ref{fig:erd} resume la relación. Además, este sistema
-permite que existan multiples entidades que apunten a un ``padre'' común, sin necesidad de 
+permite que existan múltiples entidades que apunten a un ``padre'' común, sin necesidad de 
 herencia múltiple ni de acoplar el núcleo a un dominio específico: el plugin de plantas, 
 por ejemplo, introduce \texttt{Plant} como una subclase de \texttt{FunctionalObject} y 
 automáticamente es compatible con anotaciones, ACL y colecciones sin que el núcleo 
@@ -583,7 +583,7 @@ verifica con las pruebas automatizadas del conversor y del bundle.
 \label{fig:seq}
 \end{figure}
 
-Este escenario demuestra que las cuatro piezas principales del forntend (descubrimiento, esquema
+Este escenario demuestra que las cuatro piezas principales del frontend (descubrimiento, esquema
 cacheado con ETag, conversión a Formly y cliente tipado) encajan sin
 acoplamiento al dominio: cambiar de \texttt{roles} a cualquier otra entidad no
 requiere tocar una sola línea de la vista que monta el formulario.

@@ -16,7 +16,7 @@ Se identificaron los siguientes \gls{stakeholders}:
   framework: necesita una API predecible, tipada y bien documentada.
   \item \textbf{El \gls{jbvc}} como cliente del primer proyecto real
   construido con el framework: aporta el caso de uso que valida la genericidad.
-  \item \textbf{El usuario final} de las aplicaciones: necesita un app fácil de usar,
+  \item \textbf{El usuario final} de las aplicaciones: necesita una app fácil de usar,
   funcional, con formularios y vistas correctas, validadas y coherentes y capacidades básicas de gestión.
 \end{enumerate}
 
@@ -68,10 +68,10 @@ RNF-01 & \textbf{Reutilización.} El framework no debe acoplar ninguna lógica
 a un dominio concreto; el dominio se introduce mediante los modelos del
 consumidor, articulados a través del sistema de plugins descrito en la
 sección~\ref{sec:plugins}. \\ \hline
-RNF-02 & \textbf{Portabilidad.} El sistema completo debe desplegarse facilmente de forma
+RNF-02 & \textbf{Portabilidad.} El sistema completo debe desplegarse fácilmente de forma
 reproducible en Windows, macOS y Linux mediante \gls{docker}. \\ \hline
 RNF-03 & \textbf{Mantenibilidad.} El modelo de datos debe ser la única fuente
-arquitectónica; el contrato y la interfaz deben derivarse de él. \\ \hline
+de verdad; el contrato y la interfaz deben derivarse de él. \\ \hline
 RNF-04 & \textbf{Fiabilidad.} Las piezas críticas deben estar cubiertas por
 pruebas automatizadas en backend y frontend. \\ \hline
 RNF-05 & \textbf{Eficiencia.} El contrato debe permitir \emph{caching}
@@ -154,7 +154,7 @@ arranque antes de exponer ningún endpoint. \\ \hline
 su \texttt{schema.json}. \\ \hline
 \textbf{Flujo principal} &
 \begin{enumerate}
-  \item El desarrollador escrube
+  \item El desarrollador escribe
         \texttt{<ngt-dynamic-form entityPath="/x">}.
   \item El componente pide el esquema
         a \texttt{SchemaService}.
