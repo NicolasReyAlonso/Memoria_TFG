@@ -38,7 +38,7 @@ vistas de detalle). Buena parte de ese código se escribe manualmente y se
 acopla a un dominio concreto, de modo que su reutilización en otro proyecto, o
 incluso su mantenimiento dentro del mismo, resulta caro y propenso a errores.
 
-El problema que motiva este trabajo puede enunciarse así: \emph{cómo reducir
+El problema que motiva este trabajo podría enunciarse así: \emph{cómo reducir
 al mínimo el código que hay que escribir y mantener tanto para crear un proyecto nuevo, como para exponer, validar,
 comunicar y editar una entidad de datos cuando el modelo está en evolución
 constante, sin sacrificar la calidad ni acoplar la solución a un dominio
@@ -63,7 +63,7 @@ piezas que se diseñan para encajar entre sí mediante un contrato uniforme:
 
 La idea es que el modelo de datos sea la \emph{única fuente de
 verdad}: un cambio en el ORM se propaga automáticamente al esquema, al
-contrato y a la interfaz, eliminando el código repetitivo y el riesgo de
+contrato y a la interfaz, eliminando el \glslink{boilerplate}{código repetitivo} y el riesgo de
 desincronización.
 
 Ninguna de las dos piezas parte de cero. \emph{uniback} es una base que el
