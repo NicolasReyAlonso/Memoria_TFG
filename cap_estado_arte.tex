@@ -123,6 +123,6 @@ plugins sin modificar el núcleo del generador.
 
 El endpoint \texttt{/bulk} introduce una separación implícita entre comandos de escritura
 (crear, actualizar, eliminar) y consultas de lectura, en la línea del patrón
-\gls{crud}~\cite{fowler2002} extendido. El modo \textit{partial} (con savepoints SQL) y
+CQRS (\emph{Command Query Responsibility Segregation}) aplicado a las operaciones \gls{crud}. El modo \textit{partial} (con savepoints SQL) y
 el modo \textit{abort} (transacción global) ofrecen semántica transaccional configurable
 por el cliente.

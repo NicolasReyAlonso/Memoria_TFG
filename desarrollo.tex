@@ -7,7 +7,7 @@ en las que se va entregando por cada una de ellas una versión más completa del
 
 Asimismo, no se consideró correcta la elección de otras metodologías ágiles como 
 ``\gls{scrum}'' ya que a pesar de ser un trabajo colaborativo, la línea que se desarrolla 
-en este tfg era independiente.
+en este TFG era independiente.
 
 La \gls{iterinc} encaja especialmente bien con el problema de un modelo de
 datos en evolución: cada incremento entrega una versión funcional del
@@ -31,9 +31,9 @@ planificación evolutiva acordada con la empresa.
 \hline
 \textbf{Fase} & \textbf{Descripción} & \textbf{Horas} \\ \hline
 1 & Planificación: requisitos, arquitectura, entorno reproducible. & 50 \\ \hline
-2 & Incremento 1: API backend y modelado de datos. & 50 \\ \hline
-3 & Incremento 2: comunicación back--front (contrato). & 60 \\ \hline
-4 & Incremento 3: generación dinámica de formularios con Formly. & 55 \\ \hline
+2 & Incremento 1: API backend y modelado de datos. & 40 \\ \hline
+3 & Incremento 2: comunicación back--front (contrato). & 50 \\ \hline
+4 & Incremento 3: generación dinámica de formularios con Formly. & 45 \\ \hline
 5 & Incremento 4: generación automática de esquemas desde el ORM. & 50 \\ \hline
 6 & Documentación y presentación. & 30 \\ \hline
 \multicolumn{2}{|r|}{\textbf{Total}} & \textbf{265} \\ \hline
@@ -45,8 +45,7 @@ de funcionalidad por incremento (por ejemplo, \texttt{Feature\_Formly\_Editor}
 para el Incremento~3) y revisiones de cierre con el tutor de empresa cuando fueron necesarias.
 
 \section{Fases de desarrollo}
-\subsection{Iteración 1}
-\subsection{Capturas del estado original del frontend/Interacción con el backend}
+\subsection{Iteración 1: API backend y modelado de datos}
 
 La Ilustración~\ref{fig:iter1} muestra el estado de partida del frontend
 (\texttt{ngt-gui}) en la Fase~1, es decir, tal como quedó al terminar las
@@ -82,9 +81,9 @@ funcional pero acoplada al dominio de NextGenDem y un backend con un buen núcle
 con el contrato de comunicación apenas esbozado y sin mecanismos de exposición automática.
 Una vez observado el estado del desarrollo se destinó la segunda semana de febrero entera
 a disponer de una base funcional y conectada entre los dos principales componentes en los que este TFG 
-está fundamentado. Ya que se considera más eficiente en la industria el empaquetado de 
-servidores/backends en \gls{docker}, y a que los entornos de desarrollo que se trabajan en este proyecto 
-son diversos (Windows, MacOS y Linux), se modificó ligeramente la base para que fuese posible ejecutarse en 
+está fundamentado. Dado que se considera más eficiente en la industria el empaquetado de 
+servidores/backends en \gls{docker}, y que los entornos de desarrollo que se trabajan en este proyecto 
+son diversos (Windows, macOS y Linux), se modificó ligeramente la base para que fuese posible ejecutarse en 
 su totalidad con ``docker compose'':
 
 \begin{lstlisting}[style=dockeryaml, caption={Docker Compose de la aplicación UniBack}, label={lst:dockercompose}]
@@ -177,8 +176,8 @@ CMD ["uvicorn","run_server:create_initialized_app","--factory","--host","0.0.0.0
 \end{lstlisting}
 
 Una vez ejecutado y probado este método de despliegue con \gls{curl} en dos equipos diferentes 
-con diferentes sistemas operativos y diferentes arquitecturas de cpu, se 
-paso a interconectar la librería \gls{ngtgl} con el nuevo despliegue de uniback.
+con diferentes sistemas operativos y diferentes arquitecturas de CPU, se 
+pasó a interconectar la librería \gls{ngtgl} con el nuevo despliegue de uniback.
 
 \subsubsection{Diseño e implementación del modelado de datos}
 Con el entorno reproducible en marcha, el Incremento~1 se centró en consolidar
@@ -458,8 +457,8 @@ garantiza que el frontend jamás reciba dos formas distintas de fallo, lo que
 simplifica radicalmente el manejo de errores en el cliente.
 
 \subsection{Iteración 3: generación dinámica de formularios con Formly}
-El Incremento~3 es la principal aportación de este tfg y está documentado en
-\texttt{Uniworks/\allowbreak uniback/\allowbreak docs/\allowbreak DYNAMIC\_\allowbreak FORMS.\allowbreak md}. La meta es obtener \emph{un formulario por
+El Incremento~3 es la principal aportación de este TFG y está documentado en
+\texttt{UniWorks/\allowbreak uniback/\allowbreak docs/\allowbreak DYNAMIC\_\allowbreak FORMS.\allowbreak md}. La meta es obtener \emph{un formulario por
 entidad sin que nadie escriba HTML específico}, partiendo del esquema que el
 Incremento~2 ya publica.
 
@@ -666,7 +665,7 @@ queda pendiente como mejora futura.
 \subsection{Iteración 4: generación automática de esquemas}
 El Incremento~4 formaliza la extracción de esquemas desde el ORM y los publica
 en un \emph{bundle} único versionado, documentado en
-\texttt{Uniworks/\allowbreak uniback/\allowbreak docs/\allowbreak SCHEMA\_\allowbreak GENERATION.\allowbreak md}.
+\texttt{UniWorks/\allowbreak uniback/\allowbreak docs/\allowbreak SCHEMA\_\allowbreak GENERATION.\allowbreak md}.
 
 Cada llamada a una fábrica CRUD registra la entidad en un \emph{registry}
 global (\texttt{Entity\allowbreak Registration}: nombre, \emph{path}, factoría, clase ORM,
@@ -791,7 +790,7 @@ evolucionó desde el contenedor web único del Incremento~1
 multinodo}. La misma imagen del backend se ejecuta en varios contenedores
 ---uno por dominio funcional--- y un proxy inverso \emph{Traefik} enruta cada
 prefijo de ruta al nodo correspondiente. Cada nodo activa únicamente los
-\gls{plugin} de su dominio mediante la variable \texttt{UNIBACK\_\allowbreak
+\glspl{plugin} de su dominio mediante la variable \texttt{UNIBACK\_\allowbreak
 NODE\_\allowbreak TYPE}, lo que valida en la práctica la arquitectura de
 micronúcleo y extensibilidad descrita en el diseño (sección~\ref{sec:plugins}):
 el nodo \emph{core} actúa como \emph{catch-all} y los nodos \texttt{auth},
@@ -810,7 +809,7 @@ repositorio (\texttt{uniback/\allowbreak docker-\allowbreak compose.\allowbreak 
 
 \begin{lstlisting}[style=dockeryaml, caption={Docker Compose multinodo del Incremento~4 (condensado)}, label={lst:compose-multinodo}]
 services:
-  ub_pg:                      # PostgreSQL (igual que en el Algoritmo 7.1)
+  ub_pg:                      # PostgreSQL (igual que en el Algoritmo 8.1)
     image: postgres
     environment: [POSTGRES_PASSWORD=pg_passwd, POSTGRES_DB=ub_db]
     ports: ["5433:5432"]

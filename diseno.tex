@@ -126,7 +126,7 @@ además un \texttt{api\_gateway} Traefik para escenarios de
 microservicios y un mecanismo de descubrimiento de servicios externos a
 través del mismo sistema. Adicionalmente, se usó un sistema NGINX para
 manejar al principio del desarrollo la división en micronúcleos y microservicios, 
-aunque finalmente se optó por la utilización de traefik debido a sus capacidades
+aunque finalmente se optó por la utilización de Traefik debido a sus capacidades
 de descubrimiento dinámicas.
 
 \section{Sistema de plugins y extensibilidad}\label{sec:plugins}
@@ -179,7 +179,7 @@ escaneando un directorio configurable (variable \texttt{UNIBACK\_PLUGINS\_PATH},
 por defecto \texttt{src/plugins}): por cada paquete importa su submódulo
 \texttt{plugin} y registra las subclases de \texttt{UnibackPlugin} que encuentra.
 A partir de ahí, \texttt{initialize(config)} emite los eventos del ciclo de vida
-en el orden especificado en la tabla~\ref{fig:plugin-lifecycle}, intercalándolos con 
+en el orden especificado en la figura~\ref{fig:plugin-lifecycle}, intercalándolos con 
 la construcción de la base ORM y de la
 aplicación FastAPI.
 
@@ -498,7 +498,7 @@ formado por \texttt{ACL}, \texttt{ACLExpression} y \texttt{ACLDetail} junto con
 permite expresar permisos por tipo de objeto y por instancia, soportando el
 principio de mínimo privilegio. Existen roles e identidades de sistema con
 UUID fijos (p. ej. \emph{sys-admin}, \emph{guest}) para arranque y pruebas. La
-autenticación admite Firebase (verificación de \emph{token}), apis externas y un modo local
+autenticación admite Firebase (verificación de \emph{token}), APIs externas y un modo local
 de desarrollo, claramente separado para no exponerse en producción (RNF-07). Este diseño es
 una expansión del modelo proporcionado por el \gls{itc}.
 
@@ -514,9 +514,8 @@ requisitos de reutilización (RNF-01) y mantenibilidad (RNF-03).
 
 \section{Escenario de integración extremo a extremo}
 El contrato completo se ejercita componiendo las piezas reutilizables de
-\texttt{ngt-gui}; en particular, el componente \texttt{<ngt-dynamic-form>} que
-ha sido expandido en base al diseño que se aportó originalmente por el \gls{itc} 
-y al resultado de la edición previa realizada en mis prácticas de empresa. Este componente
+\texttt{ngt-gui}; en particular, el componente \texttt{<ngt-dynamic-form>} ,
+ampliado a partir del diseño original del \gls{itc} y de mis prácticas de empresa. Este componente
 resuelve internamente el descubrimiento, la obtención y cacheo del esquema, la
 conversión a Formly y el envío mediante \texttt{EntityClient}. La
 figura~\ref{fig:seq} describe la secuencia de interacción resultante, que se

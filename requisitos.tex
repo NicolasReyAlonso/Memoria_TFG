@@ -134,7 +134,7 @@ arrancado con el plugin de \emph{uniback} configurado. \\ \hline
         \gls{jsonschema} y los endpoints CRUD de la entidad.
 \end{enumerate} \\ \hline
 \textbf{Postcondición} & La entidad queda disponible como recurso REST; su
-esquema se publica en \texttt{/<entidad>/schema} y aparece en el endpoint
+esquema se publica en \texttt{/<entidad>/schema.json} y aparece en el endpoint
 de descubrimiento. \\ \hline
 \textbf{Flujo alternativo} & Si el modelo contiene tipos no soportados o
 anotaciones inválidas, el framework lanza un error descriptivo en tiempo de
@@ -182,7 +182,7 @@ incidencias. \\ \hline
 \begin{enumerate}
   \item El usuario rellena el formulario.
   \item Los validadores derivados del esquema comprueban los datos.
-  \item Al enviar, se invoca \texttt{EntityClient.create() o EntityClient.update()}.
+  \item Al enviar, se invoca \texttt{EntityClient.create()} o \texttt{EntityClient.update()}.
   \item El backend valida con Pydantic y responde con el envoltorio.
 \end{enumerate} \\ \hline
 \textbf{Postcondición} & El registro queda escrito y versionado; las
