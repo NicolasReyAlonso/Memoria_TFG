@@ -16,7 +16,7 @@ invertido por cada fase.
 \hline
 \textbf{Fase} & \textbf{Est.} & \textbf{Real} \\ \hline
 Planificación y entorno & 50 & 48 \\ \hline
-Inc.~1: API y modelado & 40 & 56 \\ \hline
+Inc.~1: entorno y modelo de datos & 40 & 56 \\ \hline
 Inc.~2: contrato back--front & 50 & 62 \\ \hline
 Inc.~3: formularios Formly & 45 & 58 \\ \hline
 Inc.~4: esquemas desde ORM & 50 & 34 \\ \hline
@@ -30,11 +30,20 @@ esfuerzo del estimado por la curva de aprendizaje del código heredado; el
 Incremento~4 se completó incluyendo el polimorfismo y las relaciones del ORM
 en el \emph{bundle} de esquemas.
 
+Las horas del cuadro incluyen la migración a micronúcleo
+(anexo~\ref{anexo:micronucleo}), pero no el resto de desarrollos del
+anexo~\ref{anexo:d} (asistente de IA, ámbito global y notificaciones en tiempo
+real), realizados entre junio y noviembre de 2026, tras cerrar el
+Incremento~4. Estos no formaban parte de los objetivos del proyecto: se
+añadieron como ampliación al aplazarse la defensa, para entregar un sistema
+más completo, y supusieron unas 50~horas adicionales.
+
 \section{Presupuesto}
 El presupuesto se calcula imputando las 290 horas realmente invertidas
-(tabla~\ref{tab:desv}) a un coste de ingeniería de software junior y añadiendo
-el coste de la infraestructura en la nube empleada durante el desarrollo y la
-validación, estimada con las tarifas de la tabla~\ref{tab:aws}. Todo el
+(tabla~\ref{tab:desv}) a un coste de ingeniería de software junior. El
+desarrollo y la validación se hicieron en equipos locales con Docker, por lo que
+no hubo coste de infraestructura en la nube; el coste de explotación se estima
+aparte en la sección~\ref{sec:aws}. Todo el
 \emph{software} empleado es de código abierto, por lo que el coste de licencias
 es nulo. La tabla~\ref{tab:presu} resume el cálculo.
 
@@ -47,10 +56,9 @@ es nulo. La tabla~\ref{tab:presu} resume el cálculo.
 \textbf{Concepto} & \textbf{Cant.} & \textbf{Coste ud.} & \textbf{Total} \\ \hline
 Mano de obra (ingeniería) & 290 h & 18 \texteuro{}/h & 5.220 \texteuro{} \\ \hline
 Licencias de software & --- & 0 \texteuro{} & 0 \texteuro{} \\ \hline
-Infraestructura en la nube (AWS) & 4 meses & 144 \texteuro{}/mes & 576 \texteuro{} \\ \hline
-\multicolumn{3}{|r|}{\textbf{Subtotal}} & \textbf{5.796 \texteuro{}} \\ \hline
-\multicolumn{3}{|r|}{Costes indirectos (10\%)} & 580 \texteuro{} \\ \hline
-\multicolumn{3}{|r|}{\textbf{Total estimado}} & \textbf{6.376 \texteuro{}} \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal}} & \textbf{5.220 \texteuro{}} \\ \hline
+\multicolumn{3}{|r|}{Costes indirectos (10\%)} & 522 \texteuro{} \\ \hline
+\multicolumn{3}{|r|}{\textbf{Total estimado}} & \textbf{5.742 \texteuro{}} \\ \hline
 \end{tabular}
 \end{table}
 
@@ -61,6 +69,7 @@ desarrollo y mantenimiento, lo que amortiza el coste del framework ya en el
 primer proyecto que lo adopte.
 
 \section{Presupuesto de despliegue en AWS}
+\label{sec:aws}
 El presupuesto anterior cubre el \emph{desarrollo} del framework. Como su
 finalidad es servir de base a proyectos reales, se plantea además una
 estimación del coste de \emph{explotación} en producción sobre Amazon Web

@@ -29,6 +29,8 @@ de tipos avanzados (JSONB, \emph{full-text search}). \gls{docker}~\cite{docker} 
 \texttt{docker compose} aportan despliegue reproducible multiplataforma
 (RNF-02). Redis y Celery habilitan el procesamiento asíncrono de tareas
 (\texttt{SystemProcess}), inicializados de forma opcional por el framework.
+En la versión entregada, el contenedor del \emph{worker} de Celery se levanta
+como plantilla y todavía no ejecuta tareas (Algoritmo~\ref{lst:dockercompose}).
 La elección de estas tecnologías se debe a la base proporcionada por el \gls{itc} 
 y a su idoneidad para el despliegue de microservicios. Especialmente, \gls{docker}
 ha sido crucial, no solo para el despliegue y reproducibilidad, sino también para

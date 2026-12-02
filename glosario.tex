@@ -61,8 +61,7 @@
   name={uniback},
   description={Capa \textit{backend} del \textit{framework}, implementada en
     Python con FastAPI y SQLAlchemy. Expone la \gls{api} REST, genera esquemas
-    JSON~Schema y gestiona la lógica de negocio mediante un sistema de plugins
-    por capas}
+    JSON~Schema y gestiona la lógica de negocio mediante un sistema de plugins}
 }
 
 \newglossaryentry{schema}{
@@ -76,8 +75,9 @@
 \newglossaryentry{plugin}{
   name={plugin},
   description={Módulo de código que extiende el comportamiento de un sistema sin
-    necesidad de modificar su núcleo. En \textit{uniback}, los plugins se apilan
-    en capas para enriquecer los esquemas y los modelos de datos}
+    necesidad de modificar su núcleo. En \textit{uniback}, los plugins aportan
+    modelos, \emph{routers}, datos semilla y extensiones a través de los
+    \emph{hooks} de \texttt{UnibackPlugin}, sin modificar el núcleo}
 }
 
 \newglossaryentry{formly}{

@@ -8,6 +8,9 @@ Las líneas de continuación más relevantes son:
   \item[\textbullet] \textbf{Migración del \texttt{BackendService} heredado} para que
   delegue internamente en \newline \texttt{EntityClient}, retirando progresivamente los
   métodos \emph{hardcoded}.
+  \item[\textbullet] \textbf{Activar el histórico de cambios}: resolver la
+  incompatibilidad de \gls{continuum} con el polimorfismo para instrumentar
+  los modelos de serie (RF-10).
   \item[\textbullet] \textbf{Soporte de \texttt{oneOf/anyOf/allOf}} en el conversor a
   Formly, y \emph{overrides} por \emph{path} (no solo por clave de primer
   nivel).

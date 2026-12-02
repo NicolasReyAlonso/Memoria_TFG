@@ -6,13 +6,14 @@ enumeran a continuación deben leerse frente al punto de partida del TFG
 tal como quedó tras las prácticas de empresa y la base del backend
 \gls{uniback} entregada por el \gls{itc}.
 
-\subsection{Incremento 1: API backend y modelado (consolidado)}
+\subsection{Incremento 1: entorno y modelo de datos (consolidado)}
 Se dispone de un entorno de despliegue reproducible con \texttt{docker
-compose}, probado en sistemas operativos y arquitecturas de CPU distintas, y
-de un núcleo de modelos ORM organizado por dominio, con herencia polimórfica
-para autenticación/autorización, prefijo de tablas configurable, versionado
-con \gls{continuum} y migraciones con Alembic. El punto de entrada
-\texttt{initialize(config)} permite usar el backend como librería.
+compose}, probado en sistemas operativos y arquitecturas de CPU distintas,
+sobre el núcleo de modelos ORM entregado por el \gls{itc} (organizado por
+dominio, con herencia polimórfica para autenticación/autorización, prefijo de
+tablas configurable, \gls{continuum} configurado para el versionado,
+migraciones con Alembic y el punto de entrada \texttt{initialize(config)}), que
+se analizó y documentó para los incrementos siguientes.
 
 \subsection{Incremento 2: contrato back--front (consolidado)}
 El contrato uniforme está implementado y documentado: envoltorio de respuesta
@@ -102,7 +103,7 @@ Dominios funcionales (más \emph{plugins}) & 9 \\ \hline
 Endpoints CRUD generados automáticamente por entidad & 6 \\ \hline
 Endpoints CRUD generados sin escribir a mano ($30\times6$) & 180 \\ \hline
 Tipos de \gls{jsonschema} mapeados a Formly & 16 \\ \hline
-Extensiones de esquema \texttt{x-*} reconocidas & 39 \\ \hline
+Extensiones de esquema \texttt{x-*} reconocidas & 17 \\ \hline
 Tests automatizados de backend (\emph{pytest}) & 161 \\ \hline
 Cobertura de los tests de backend & 54\,\% \\ \hline
 Tests unitarios del núcleo esquema--Formly & 17 \\ \hline
@@ -115,12 +116,17 @@ LOC de frontend para una entidad nueva & 0 \\ \hline
 De los 63 modelos ORM del sistema, las 30 entidades que se publican como
 recurso, repartidas en nueve dominios funcionales, se exponen sin
 escribir manualmente sus operaciones: la fábrica CRUD genera seis \emph{endpoints}
-por entidad, frente a los 178 métodos escritos a mano que el
-\texttt{Backend\allowbreak Service} del proyecto original necesitaba para
-cubrir un catálogo de operaciones mucho menor (véase la Fase~0 en la
-tabla~\ref{tab:fases}). La cadena de generación reconoce
-dieciséis tipos de datos y treinta y nueve extensiones \texttt{x-*} de
-presentación, permisos y relaciones. La batería de pruebas automatizadas del
+por entidad (de las 30 entidades, ya se servían una veintena con la primera
+versión de la fábrica en la base del \gls{itc}, tabla~\ref{tab:fases}). Como
+referencia, el \texttt{Backend\allowbreak Service} del proyecto original reunía
+178 métodos escritos a mano, uno por operación, para el backend de NextGenDem.
+La cadena de generación reconoce
+dieciséis tipos de datos y diecisiete extensiones \texttt{x-*} de
+presentación, permisos y relaciones. Las tablas~\ref{tab:mapeo}
+y~\ref{tab:keywords} recogen solo los tipos y extensiones principales; la
+lista completa está en el conversor del frontend
+(\texttt{schema-to-formly.ts}) y en el generador de esquemas del backend
+(\texttt{utils/common.py}). La batería de pruebas automatizadas del
 backend (161 pruebas, con un 54\,\% de cobertura) y los tests unitarios del
 conversor esquema--Formly respaldan la estabilidad de la cadena ante cambios
 del modelo.

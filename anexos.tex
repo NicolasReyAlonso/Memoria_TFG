@@ -87,11 +87,13 @@ El directorio \texttt{uniback/docs} aloja los manuales (como \texttt{SCHEMA\_GEN
 desarrolladores que reutilicen el framework.
 
 \textbf{Versión entregada y licencias.} El código que acompaña a esta memoria
-corresponde a la versión \texttt{0.1.0-beta.1.1} (etiqueta
-\texttt{v0.1.0-beta.1.1} del repositorio). Cada parte conserva la licencia de su
-origen: el backend \texttt{uniback} se distribuye bajo licencia MIT, tal como
-lo entregó el \gls{itc}, y el frontend \texttt{gui-components} (la librería
-\gls{ngtgui} y la aplicación de demostración) bajo GPL-3.0-or-later.
+corresponde a la versión \texttt{0.1.0-beta.1.2} (etiqueta
+\texttt{v0.1.0-beta.1.2} del repositorio). Cada parte conserva la licencia de su
+origen: el backend \texttt{uniback} se distribuye bajo licencia MIT, y el
+frontend \texttt{gui-components} (la librería \gls{ngtgui} y la aplicación de
+demostración) bajo BSD-3-Clause, salvo el componente CKEditor~5, que conserva
+su licencia GPL-2.0-or-later hasta su sustitución
+(sección~\ref{sec:licencias}).
 
 \textbf{Sobre el historial de versiones.} El repositorio \texttt{UniWorks} es el
 resultado de consolidar en un único proyecto dos repositorios que, durante el
@@ -110,6 +112,7 @@ en la rama \texttt{feature\_formly\_editor} y en todas las ramas derivadas de
 ella.
 
 \section{Anexo D. Demo y herramientas añadidas}
+\label{anexo:d}
 Este anexo documenta dos incrementos posteriores a la consolidación del
 núcleo, ambos demostrables sobre el despliegue multinodo y realizados sin
 alterar el contrato REST ni el frontend existentes: la migración del backend a
@@ -119,6 +122,7 @@ transversales incorporadas en la fase final: el ámbito global de trabajo y la
 notificación de cambios en tiempo real.
 
 \subsection{D.1. Migración a una arquitectura de micronúcleo}
+\label{anexo:micronucleo}
 Partiendo de un paquete \emph{uniback} internamente monolítico (la factoría de
 la aplicación montaba una treintena de \emph{routers} mediante condicionales,
 el inicializador importaba todos los modelos y el sembrado mezclaba todos los

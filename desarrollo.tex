@@ -31,7 +31,7 @@ planificación evolutiva acordada con la empresa.
 \hline
 \textbf{Fase} & \textbf{Descripción} & \textbf{Horas} \\ \hline
 1 & Planificación: requisitos, arquitectura, entorno reproducible. & 50 \\ \hline
-2 & Incremento 1: API backend y modelado de datos. & 40 \\ \hline
+2 & Incremento 1: entorno y modelo de datos. & 40 \\ \hline
 3 & Incremento 2: comunicación back--front (contrato). & 50 \\ \hline
 4 & Incremento 3: generación dinámica de formularios con Formly. & 45 \\ \hline
 5 & Incremento 4: generación automática de esquemas desde el ORM. & 50 \\ \hline
@@ -45,7 +45,8 @@ de funcionalidad por incremento (por ejemplo, \texttt{Feature\_Formly\_Editor}
 para el Incremento~3) y revisiones de cierre con el tutor de empresa cuando fueron necesarias.
 
 \section{Fases de desarrollo}
-\subsection{Iteración 1: API backend y modelado de datos}
+\subsection{Incremento 1: entorno reproducible y modelo de datos}
+\subsubsection{Estado de partida del frontend}
 
 La Ilustración~\ref{fig:iter1} muestra el estado de partida del frontend
 (\texttt{ngt-gui}) en la Fase~1, es decir, tal como quedó al terminar las
@@ -179,12 +180,15 @@ Una vez ejecutado y probado este método de despliegue con \gls{curl} en dos equ
 con diferentes sistemas operativos y diferentes arquitecturas de CPU, se 
 pasó a interconectar la librería \gls{ngtgl} con el nuevo despliegue de uniback.
 
-\subsubsection{Diseño e implementación del modelado de datos}
+\subsubsection{Modelo de datos de partida}
 Con el entorno reproducible en marcha, el Incremento~1 se centró en consolidar
 la capa de persistencia. Este es el punto en el que la base entregada por el
 \gls{itc} estaba más avanzada --- las 58 clases de modelo de la Fase~1 --- por lo
-que el trabajo consistió aquí en revisar, completar y dotar de versionado ese
-núcleo, y en reorganizarlo después para separar el dominio del núcleo. El
+que el trabajo consistió aquí en estudiar ese núcleo, que ya incluía el
+versionado, el prefijo de tablas configurable y la herencia polimórfica de la
+autorización, y en reorganizarlo después para separar el dominio del núcleo
+(anexo~\ref{anexo:micronucleo}). Los párrafos siguientes describen el núcleo
+tal como se recibió, porque sobre él se apoya el resto del trabajo. El
 backend organiza los modelos ORM por dominio
 (\texttt{core}, \texttt{sysadmin}, \texttt{annotations},
 \texttt{hierarchies}, \texttt{species}, \texttt{files},
@@ -207,41 +211,49 @@ colisiones cuando el framework convive con otras tablas en la misma base de
 datos.
 
 \subsubsection{Versionado e histórico con SQLAlchemy-Continuum}
-Para cumplir el requisito de histórico (RF-10) se integró
-\gls{continuum}. La inicialización es delicada: \texttt{make\_\allowbreak versioned} debe
-invocarse \emph{antes} de definir cualquier modelo o crear la base ORM, por lo
-que se ubicó en el módulo \texttt{initializer}. Se habilitó el versionado
-nativo (\texttt{native\_versioning}) y se configuró Alembic para soportarlo,
-de modo que las entidades núcleo (\texttt{FunctionalObject},
-\texttt{Authorizable}, \texttt{Identity}, \texttt{FileSystemObject}, \ldots)
-mantienen automáticamente sus tablas de versiones. Las migraciones de esquema
+El requisito de histórico (RF-10) se apoya en \gls{continuum}, que ya venía
+configurado en la base entregada por el \gls{itc}: los modelos se marcan con
+\texttt{\_\_versioned\_\_} y el módulo \texttt{initializer} invoca
+\texttt{make\_\allowbreak versioned} con el versionado nativo
+(\texttt{native\_versioning}) habilitado. Su inicialización es delicada, porque
+\texttt{make\_\allowbreak versioned} solo instrumenta los modelos definidos
+\emph{después} de llamarlo. Por una cadena de importaciones heredada, los
+modelos de serie se importan antes, de modo que Continuum no llega a
+instrumentarlos y el histórico no está activo en la versión entregada.
+Invertir ese orden choca con una incompatibilidad de Continuum con el
+\texttt{polymorphic\_on} de SQLAlchemy~2.0, por lo que se mantuvo el orden
+heredado y se documentó en el código. Las migraciones de esquema
 se gestionan con Alembic, con un conjunto de \emph{revisions} versionadas en
 el repositorio.
 
 \subsubsection{Punto de entrada e inicialización}
-El framework expone una única función \texttt{initialize(config)} que
+La base del \gls{itc} exponía una única función \texttt{initialize(config)} que
 normaliza la configuración con Pydantic Settings, prepara la base ORM y el
 gestor de sesiones, crea la aplicación FastAPI e inicializa de forma opcional
 Redis, el \emph{worker} Celery y Firebase. Esta función es el contrato de uso
 del backend como librería: un proyecto consumidor solo necesita un diccionario
-de configuración y sus propios modelos, sin tocar el núcleo.
+de configuración y sus propios modelos, sin tocar el núcleo. En este trabajo se
+amplió para descubrir los plugins y emitir sus eventos de ciclo de vida
+(sección~\ref{sec:plugins}), montar solo los de cada nodo según
+\texttt{UNIBACK\_\allowbreak NODE\_\allowbreak TYPE}
+(anexo~\ref{anexo:micronucleo}), activar opcionalmente la notificación de
+cambios en tiempo real (anexo~\ref{anexo:realtime}) y desactivar el versionado
+nativo fuera de PostgreSQL, lo que permite ejecutar las pruebas sobre SQLite.
 
-\subsubsection{Decisiones de diseño y problemas encontrados}
-El problema más delicado del Incremento~1 fue el \textbf{orden de
-inicialización} de \gls{continuum}. La extensión instrumenta los modelos en el
-momento de su definición, por lo que \texttt{make\_\allowbreak versioned} debe ejecutarse
-antes de importar cualquier modelo o crear la base declarativa; ubicarlo en el
-módulo \texttt{initializer}, fuera de los modelos, resolvió un fallo
-intermitente de mapeo que solo se reproducía según el orden de importación. La
-segunda decisión relevante fue el \textbf{prefijo de tablas configurable}: sin
-él, el framework colisionaría con tablas existentes al integrarse en un
-proyecto con su propia base de datos; resolverlo mediante
-\texttt{get\_table\_prefix()} mantiene la genericidad (RNF-01). Por último, la
-\textbf{herencia polimórfica} de \texttt{Authorizable} obligó a documentar que
-las consultas de identidades y roles requieren \emph{join} con la tabla padre,
-algo no evidente que se trasladó a la documentación interna del proyecto.
+\subsubsection{Aspectos del núcleo heredado relevantes para el trabajo}
+Tres características de la base recibida condicionaron el resto del trabajo. La
+primera es el \textbf{orden de inicialización} de \gls{continuum} descrito en
+el apartado anterior, que obligó a que los plugins registren sus modelos antes
+de \texttt{configure\_mappers()} (figura~\ref{fig:plugin-lifecycle}), para que
+participen del polimorfismo de la base ORM común. La segunda es el
+\textbf{prefijo de tablas configurable} (\texttt{get\_table\_prefix()}), que
+evita colisiones cuando el framework comparte base de datos con otras
+aplicaciones y que los modelos de los plugins deben respetar. La tercera es la
+\textbf{herencia polimórfica} de \texttt{Authorizable}, que obliga a que las
+consultas de identidades y roles hagan \emph{join} con la tabla padre, algo no
+evidente que trasladé a la documentación interna del proyecto.
 
-\subsection{Iteración 2: contrato de comunicación back--front}
+\subsection{Incremento 2: contrato de comunicación back--front}
 El Incremento~2 resuelve el acoplamiento histórico entre frontend y backend
 mediante un contrato uniforme, documentado en el repositorio en \texttt{UniWorks/\allowbreak uniback/\allowbreak docs/\allowbreak CONTRACT.\allowbreak md}.
 
@@ -456,7 +468,7 @@ los errores}, no solo los éxitos: capturar \texttt{HTTPException},
 garantiza que el frontend jamás reciba dos formas distintas de fallo, lo que
 simplifica radicalmente el manejo de errores en el cliente.
 
-\subsection{Iteración 3: generación dinámica de formularios con Formly}
+\subsection{Incremento 3: formularios dinámicos con Formly}
 El Incremento~3 es la principal aportación de este TFG y está documentado en
 \texttt{UniWorks/\allowbreak uniback/\allowbreak docs/\allowbreak DYNAMIC\_\allowbreak FORMS.\allowbreak md}. La meta es obtener \emph{un formulario por
 entidad sin que nadie escriba HTML específico}, partiendo del esquema que el
@@ -662,7 +674,7 @@ propiedades de primer nivel y sus hijos inmediatos, y los \emph{overrides} son
 por clave de primer nivel; el soporte de \emph{overrides} por \emph{path}
 queda pendiente como mejora futura.
 
-\subsection{Iteración 4: generación automática de esquemas}
+\subsection{Incremento 4: generación automática de esquemas}
 El Incremento~4 formaliza la extracción de esquemas desde el ORM y los publica
 en un \emph{bundle} único versionado, documentado en
 \texttt{UniWorks/\allowbreak uniback/\allowbreak docs/\allowbreak SCHEMA\_\allowbreak GENERATION.\allowbreak md}.

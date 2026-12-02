@@ -35,7 +35,7 @@ esquemas.
 
 \begin{table}[H]
   \centering
-  \caption{Comparativa de soluciones RAD web de código abierto.}
+  \caption{Comparativa de soluciones RAD web.}
   \label{tab:comparativa-rad}
   \begin{tabular}{lcccc}
     \toprule
@@ -113,16 +113,18 @@ combinando las ventajas del \textit{schema-first} con las del \textit{model-firs
 \subsection{Plugin pattern}
 \label{subsec:plugin-pattern}
 
-El sistema de plugins por capas implementado en \textit{uniback} sigue el patrón
-\textbf{Chain of Responsibility}~\cite{gof}: cada plugin recibe el esquema producido por
-la capa anterior, lo enriquece y lo pasa a la siguiente. Esto permite añadir o quitar
-plugins sin modificar el núcleo del generador.
+El sistema de plugins de \textit{uniback} se apoya en dos mecanismos
+conocidos~\cite{gof}: \textbf{hooks de ciclo de vida}, en los que cada plugin
+hereda de \texttt{UnibackPlugin} y sobreescribe solo los que necesita, y
+\textbf{registros globales de extensiones} en los que, para un mismo nombre,
+prevalece la última implementación registrada (sección~\ref{sec:plugins}). Esto
+permite añadir, quitar o sustituir plugins sin modificar el núcleo.
 
-\subsection{CQRS y operaciones en bloque}
+\subsection{Operaciones en bloque}
 \label{subsec:cqrs}
 
-El endpoint \texttt{/bulk} introduce una separación implícita entre comandos de escritura
-(crear, actualizar, eliminar) y consultas de lectura, en la línea del patrón
-CQRS (\emph{Command Query Responsibility Segregation}) aplicado a las operaciones \gls{crud}. El modo \textit{partial} (con savepoints SQL) y
+El endpoint \texttt{/bulk} extiende las operaciones \gls{crud} convencionales
+con escrituras por lotes: crear, actualizar o eliminar varios registros en una
+sola petición. El modo \textit{partial} (con savepoints SQL) y
 el modo \textit{abort} (transacción global) ofrecen semántica transaccional configurable
 por el cliente.
