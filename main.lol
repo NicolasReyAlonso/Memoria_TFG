@@ -1,15 +1,15 @@
-\contentsline {lstlisting}{\numberline {7.1}{\ignorespaces Estructura del plugin de plantas (\texttt {plants/plugin.py})}}{31}{lstlisting.7.1}%
-\contentsline {lstlisting}{\numberline {8.1}{\ignorespaces Docker Compose de la aplicación UniBack}}{40}{lstlisting.8.1}%
-\contentsline {lstlisting}{\numberline {8.2}{\ignorespaces Dockerfile de la aplicación UniBack}}{41}{lstlisting.8.2}%
-\contentsline {lstlisting}{\numberline {8.3}{\ignorespaces Envoltorio de respuesta normalizado (\texttt {responses.py})}}{44}{lstlisting.8.3}%
-\contentsline {lstlisting}{\numberline {8.4}{\ignorespaces Envoltorio en éxito (arriba) y en error de validación (abajo)}}{44}{lstlisting.8.4}%
-\contentsline {lstlisting}{\numberline {8.5}{\ignorespaces Uso de la capa cliente genérica desde un componente Angular}}{47}{lstlisting.8.5}%
-\contentsline {lstlisting}{\numberline {8.6}{\ignorespaces SchemaService y DiscoveryService}}{47}{lstlisting.8.6}%
-\contentsline {lstlisting}{\numberline {8.7}{\ignorespaces Heurística de pistas de UI por columna (\texttt {utils/common.py})}}{48}{lstlisting.8.7}%
-\contentsline {lstlisting}{\numberline {8.8}{\ignorespaces Formulario generado solo a partir del path de la entidad}}{53}{lstlisting.8.8}%
-\contentsline {lstlisting}{\numberline {8.9}{\ignorespaces Registro de entidad (\texttt {schema\_registry.py})}}{53}{lstlisting.8.9}%
-\contentsline {lstlisting}{\numberline {8.10}{\ignorespaces Documento del bundle de esquemas}}{54}{lstlisting.8.10}%
-\contentsline {lstlisting}{\numberline {8.11}{\ignorespaces Docker Compose multinodo del Incremento~4 (condensado)}}{57}{lstlisting.8.11}%
+\contentsline {lstlisting}{\numberline {7.1}{\ignorespaces Estructura del plugin de plantas (\texttt {plants/plugin.py})}}{30}{lstlisting.7.1}%
+\contentsline {lstlisting}{\numberline {8.1}{\ignorespaces Docker Compose de la aplicación UniBack}}{39}{lstlisting.8.1}%
+\contentsline {lstlisting}{\numberline {8.2}{\ignorespaces Dockerfile de la aplicación UniBack}}{40}{lstlisting.8.2}%
+\contentsline {lstlisting}{\numberline {8.3}{\ignorespaces Envoltorio de respuesta normalizado (\texttt {responses.py})}}{43}{lstlisting.8.3}%
+\contentsline {lstlisting}{\numberline {8.4}{\ignorespaces Envoltorio en éxito (arriba) y en error de validación (abajo)}}{43}{lstlisting.8.4}%
+\contentsline {lstlisting}{\numberline {8.5}{\ignorespaces Uso de la capa cliente genérica desde un componente Angular}}{46}{lstlisting.8.5}%
+\contentsline {lstlisting}{\numberline {8.6}{\ignorespaces SchemaService y DiscoveryService}}{46}{lstlisting.8.6}%
+\contentsline {lstlisting}{\numberline {8.7}{\ignorespaces Heurística de pistas de UI por columna (\texttt {utils/common.py})}}{47}{lstlisting.8.7}%
+\contentsline {lstlisting}{\numberline {8.8}{\ignorespaces Formulario generado solo a partir del path de la entidad}}{52}{lstlisting.8.8}%
+\contentsline {lstlisting}{\numberline {8.9}{\ignorespaces Registro de entidad (\texttt {schema\_registry.py})}}{52}{lstlisting.8.9}%
+\contentsline {lstlisting}{\numberline {8.10}{\ignorespaces Documento del bundle de esquemas}}{53}{lstlisting.8.10}%
+\contentsline {lstlisting}{\numberline {8.11}{\ignorespaces Docker Compose multinodo del Incremento~4 (condensado)}}{56}{lstlisting.8.11}%
 \contentsline {lstlisting}{\numberline {13.1}{\ignorespaces Proveedor de modelo local configurado por variable de entorno.}}{74}{lstlisting.13.1}%
 \contentsline {lstlisting}{\numberline {13.2}{\ignorespaces Declaración de un ámbito global en un plugin.}}{75}{lstlisting.13.2}%
 \contentsline {lstlisting}{\numberline {13.3}{\ignorespaces Consumo desde el backend (extracto del Compose)}}{78}{lstlisting.13.3}%

@@ -1,4 +1,10 @@
+% !TEX program = pdflatex
 \documentclass[oneside,12pt]{book}
+
+% La memoria usa fontenc T1 + inputenc utf8: compilada con XeLaTeX o LuaLaTeX,
+% « » ª y – salen como «ń», «ż», «ł» o desaparecen. Esto lo impide.
+\usepackage{iftex}
+\RequirePDFTeX
 
 \input{imports}
 \input{glosario}
