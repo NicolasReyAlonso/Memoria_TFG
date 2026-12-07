@@ -1,0 +1,87 @@
+REPOSITORIOS DEL TRABAJO DE FIN DE GRADO
+
+Título:      Framework Backend-Frontend para el desarrollo rápido de proyectos
+             apoyado en un modelo de datos en evolución: aplicación a los
+             proyectos con el Jardín Botánico Viera y Clavijo
+Autor:       Nicolás Rey Alonso
+Tutores:     Rafael Juan Nebot Medina
+             María Dolores Afonso Suárez
+Titulación:  Grado en Ingeniería Informática (ULPGC)
+Fecha:       Diciembre de 2026
+
+
+El código que se entrega y evalúa está completo en el primer repositorio,
+UniWorks. Los otros dos pertenecen al Instituto Tecnológico de Canarias (ITC):
+en ellos se desarrolló la primera parte del trabajo, hasta que ambos se
+unificaron en UniWorks en junio de 2026. El repo uniworks no conserva todo el historial de cambios de esa etapa.
+
+
+----------------------------------------------------------------------
+1. UniWorks (repositorio del autor, código entregado)
+----------------------------------------------------------------------
+URL:      https://github.com/NicolasReyAlonso/UniWorks
+Acceso:   público
+Versión:  etiqueta v0.1.0-beta.1.2 (rama main)
+Periodo:  de junio a diciembre de 2026
+
+Framework completo, backend y frontend, para construir aplicaciones de gestión
+de datos. A partir del modelo de datos genera la API, los esquemas y los
+formularios. Contiene dos carpetas:
+
+  - uniback/         Backend en Python (FastAPI, SQLAlchemy y PostgreSQL).
+  - gui-components/  Frontend en Angular: la librería ngt-gui y una aplicación
+                     de demostración.
+
+Además de unificar los dos repositorios del ITC, aquí se desarrollaron la
+arquitectura de micronúcleo del backend, el asistente de inteligencia
+artificial, el sistema de ventanas y los filtros globales.
+
+Las instrucciones de instalación están en el fichero README.md.
+
+Licencias: MIT en uniback y BSD-3-Clause en gui-components, salvo el componente
+CKEditor 5, que conserva su licencia GPL-2.0-or-later.
+
+
+----------------------------------------------------------------------
+2. uniback (repositorio del ITC, backend)
+----------------------------------------------------------------------
+URL:      https://github.com/nextgendem/uniback
+Acceso:   privado; requiere autorización del ITC
+Ramas:    Feature_Formly_Editor y Feature_Demo
+Periodo:  de febrero a mayo de 2026
+
+Backend en Python que el ITC entregó como base al comenzar el TFG. Ya incluía
+los modelos de datos, las migraciones y una primera versión de las fábricas que
+generan las operaciones CRUD.
+
+Sobre esa base, el TFT añadió en este repositorio el contrato de comunicación
+uniforme con el frontend, el descubrimiento de entidades, los esquemas
+enriquecidos para generar formularios, la escritura por lotes, el sistema de
+plugins y el despliegue multinodo con Docker.
+
+
+----------------------------------------------------------------------
+3. gui-components (repositorio del ITC, frontend)
+----------------------------------------------------------------------
+URL:      https://github.com/nextgendem/gui-components
+Acceso:   privado; requiere autorización del ITC
+Ramas:    Feature_Formly_Editor y Feature_Demo; otros seis commits, de
+          ese mismo periodo, están en la rama develop
+Periodo:  de febrero a mayo de 2026
+
+Frontend en Angular, con la librería de componentes ngt-gui y una aplicación de
+demostración. Extraje la librería de la aplicación web del proyecto
+NextGenDem durante mis prácticas de empresa en el ITC, entre octubre y
+diciembre de 2025. Ese trabajo es anterior al TFT y no forma parte de él. Sin embargo,
+Si trabajé sobre este repo cuando empecé el TFT.
+
+Sobre esa librería, el TFT añadió en este repositorio el cliente genérico para
+comunicarse con el backend, los formularios dinámicos generados a partir de los
+esquemas y la edición de varios registros en una tabla.
+
+
+----------------------------------------------------------------------
+Nota sobre los repositorios del ITC
+----------------------------------------------------------------------
+El ITC sigue desarrollando ambos repositorios. Los cambios que otros
+desarrolladores han hecho en ellos en ramas no pertenecientes a este TFT desde mayo de 2026 no forman parte de este TFT, sin embargo, en caso de querer observar el historial, se deberá pedir acceso al ITC.
