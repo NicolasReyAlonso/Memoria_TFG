@@ -5,7 +5,7 @@ La arquitectura del framework se organiza en dos sistemas desplegables:
 el backend \emph{uniback} y el frontend \emph{ngt-gui}. Estos componentes están unidos por un
 \textbf{contrato} explícito que actúa como única superficie de acoplamiento.
 El principio rector del diseño es que el \emph{modelo de datos} (los modelos
-ORM de SQLAlchemy) es la única que define el sistema: de él se derivan, de forma
+ORM de SQLAlchemy) es la única fuente de verdad del sistema: de él se derivan, de forma
 automática, el esquema, el contrato de la API y los formularios de la
 interfaz. La figura~\ref{fig:arq} representa el flujo de datos completo.
 
@@ -108,7 +108,8 @@ SQLAlchemy~2~\cite{sqlalchemy}. Las capas principales son:
   \texttt{geographics}, \texttt{screens}). Un \texttt{BaseMixin} aporta
   funcionalidad común (UUID, marcas de tiempo, atributos). El prefijo de
   tablas es configurable (\texttt{ub\_} por defecto) y \gls{continuum}
-  proporciona el histórico de cambios.
+  está configurado para el histórico de cambios, aún no activo
+  (sección~\ref{sec:versionado}).
   \item[Servicios.] Lógica de dominio (autenticación, colecciones,
   jerarquías, importación, anotaciones) desacoplada de la capa HTTP.
   \item[API.] FastAPI: \emph{routers}, esquemas Pydantic, manejadores de
@@ -126,8 +127,8 @@ además un \texttt{api\_gateway} Traefik para escenarios de
 microservicios y un mecanismo de descubrimiento de servicios externos a
 través del mismo sistema. Adicionalmente, se usó un sistema NGINX para
 manejar al principio del desarrollo la división en micronúcleos y microservicios, 
-aunque finalmente se optó por la utilización de Traefik debido a sus capacidades
-de descubrimiento dinámicas.
+aunque finalmente se optó por la utilización de Traefik debido a sus capacidades dinámicas
+de descubrimiento.
 
 \section{Sistema de plugins y extensibilidad}\label{sec:plugins}
 El framework no debe acoplar ninguna lógica a un dominio concreto (RNF-01); el
@@ -228,7 +229,7 @@ aplicación FastAPI.
 \node[note, right=0.7cm of orm] (orm-n) {\texttt{get\_model\_modules()}};
 
 \node[flow, below=1.1cm of orm] (mappers) {\texttt{configure\_mappers()}};
-\node[note, right=0.7cm of mappers] (map-n) {polimorfismo y versionado (Continuum)};
+\node[note, right=0.7cm of mappers] (map-n) {resuelve el polimorfismo};
 
 \node[flow, below=1.1cm of mappers] (tbl) {%
   \texttt{create\_tables()} \quad \footnotesize\textit{(si no están creadas)}%
@@ -271,8 +272,8 @@ aplicación FastAPI.
 Este orden es deliberado: los modelos del plugin
 (\texttt{get\_model\_modules}) se importan \emph{antes} de
 \texttt{configure\_mappers()}, de modo que sus entidades queden registradas en
-la misma base ORM que las del núcleo y participen del polimorfismo y del
-versionado; \texttt{on\_seed} corre dentro del \emph{scope} de sesión del
+la misma base ORM que las del núcleo y participen del
+polimorfismo; \texttt{on\_seed} corre dentro del \emph{scope} de sesión del
 inicializador, junto a la siembra del núcleo; y \texttt{on\_app\_ready} se
 invoca con la aplicación ya construida, cuando el plugin ya puede montar
 middlewares o ficheros estáticos.
@@ -299,7 +300,7 @@ fábricas CRUD.
 
 \subsection{Ejemplo: el plugin de plantas}
 El plugin \texttt{PlantsApp} es una aplicación de demostración utilizada para la ``Demo'' 
-que añade, como capa externa, un catálogo de plantas geolocalizadas; un dominio cercano al
+que añade, como capa externa, un catálogo de plantas geolocalizadas, un dominio cercano al
 del \gls{jbvc}. Sin modificar una sola línea del núcleo, el plugin:
 \begin{enumerate}
   \renewcommand{\labelenumi}{(\roman{enumi})}
@@ -332,7 +333,7 @@ class PlantsPlugin(UnibackPlugin):
     def get_field_widgets(self):
         return [MapCoordinatesWidget()]
 
-    # 4) Semilla: ObjectType, datos demo y menu lateral
+    # 4) Semilla: ObjectType, datos demo y menú lateral
     def on_seed(self, db):
         ...
 \end{lstlisting}
@@ -514,7 +515,7 @@ requisitos de reutilización (RNF-01) y mantenibilidad (RNF-03).
 
 \section{Escenario de integración extremo a extremo}
 El contrato completo se ejercita componiendo las piezas reutilizables de
-\texttt{ngt-gui}; en particular, el componente \texttt{<ngt-dynamic-form>} ,
+\texttt{ngt-gui}; en particular, el componente \texttt{<ngt-dynamic-form>},
 ampliado a partir del diseño original del \gls{itc} y de mis prácticas de empresa. Este componente
 resuelve internamente el descubrimiento, la obtención y cacheo del esquema, la
 conversión a Formly y el envío mediante \texttt{EntityClient}. La

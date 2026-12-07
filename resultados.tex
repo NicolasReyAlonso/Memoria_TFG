@@ -54,18 +54,18 @@ pasa de requerir un router, esquemas y formularios escritos a mano a
 \emph{declarar el modelo ORM} y dejar que el framework derive el resto. Esto
 resuelve el objetivo de partida sobre un modelo de datos en evolución.
 
-\subsection{Comparativa antes/después}
+\subsection{Comparativa con el desarrollo a mano}
 La forma más clara de valorar el impacto es comparar el trabajo necesario para
-poner en producción una entidad nueva, editable desde el frontend, antes y
-después del framework (tabla~\ref{tab:antesdespues}).
+poner en producción una entidad nueva, editable desde el frontend, a mano y
+con el framework (tabla~\ref{tab:antesdespues}).
 
 \begin{table}[!htbp]
 \caption{Trabajo para exponer y editar una entidad nueva.}
 \label{tab:antesdespues}
 \centering
-\begin{tabular}{|p{4.4cm}|p{4.4cm}|p{4.4cm}|}
+\begin{tabular}{|p{4.1cm}|p{4.2cm}|p{4.9cm}|}
 \hline
-\textbf{Tarea} & \textbf{Antes} & \textbf{Después} \\ \hline
+\textbf{Tarea} & \textbf{A mano} & \textbf{Con UniWorks} \\ \hline
 Endpoints CRUD & Router escrito a mano & Una fábrica CRUD \\ \hline
 Validación & Esquemas Pydantic a mano & Derivada del ORM \\ \hline
 Contrato/errores & \emph{Ad hoc} por endpoint & Envoltorio uniforme \\ \hline
@@ -116,8 +116,8 @@ LOC de frontend para una entidad nueva & 0 \\ \hline
 De los 63 modelos ORM del sistema, las 30 entidades que se publican como
 recurso, repartidas en nueve dominios funcionales, se exponen sin
 escribir manualmente sus operaciones: la fábrica CRUD genera seis \emph{endpoints}
-por entidad (de las 30 entidades, ya se servían una veintena con la primera
-versión de la fábrica en la base del \gls{itc}, tabla~\ref{tab:fases}). Como
+por entidad (de las 30 entidades, 27 ya se servían con la primera versión de las
+fábricas en la base del \gls{itc}, tabla~\ref{tab:fases}). Como
 referencia, el \texttt{Backend\allowbreak Service} del proyecto original reunía
 178 métodos escritos a mano, uno por operación, para el backend de NextGenDem.
 La cadena de generación reconoce

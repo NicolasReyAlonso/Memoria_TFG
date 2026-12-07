@@ -1,8 +1,8 @@
 \section{Anexo E. Manual de instalación y uso}
 
 Este anexo describe cómo poner en marcha el proyecto desde cero, cómo
-configurarlo y cómo extenderlo. El \gls{uniworks} se compone de dos
-repositorios que conviven dentro de una misma carpeta de trabajo:
+configurarlo y cómo extenderlo. \gls{uniworks} se compone de dos
+proyectos que conviven en un mismo repositorio:
 
 \begin{itemize}
   \item \texttt{uniback}: el \gls{backend}, un \gls{framework} Python con
@@ -125,11 +125,11 @@ correspondiente. Un único comando levanta el conjunto
 \begin{lstlisting}[style=docker, caption={Levantar el entorno completo}, label={lst:deploy}]
 cd UniWorks/uniback
 docker compose up --build
-# API (a traves de Traefik):  http://localhost:8000
+# API (a través de Traefik):  http://localhost:8000
 # Panel de Traefik:           http://localhost:8080
 # PostgreSQL:                 localhost:5433  (db ub_db, user postgres)
 
-# Nodo de demostracion hot-plug (perfil "seedbeds"), opcional:
+# Nodo de demostración hot-plug (perfil "seedbeds"), opcional:
 docker compose up -d seedbeds_node
 \end{lstlisting}
 
@@ -207,7 +207,7 @@ requiere la carpeta \texttt{private-conf}
 cd UniWorks/gui-components
 npm install
 ng build ngt-gui        # construir primero la librería
-ng serve                # app de demostracion en http://localhost:4200
+ng serve                # app de demostración en http://localhost:4200
 \end{lstlisting}
 
 Angular cachea las librerías compiladas: si se modifica el código de
@@ -226,7 +226,7 @@ desactivado por defecto y solo se habilita con
 cumplimiento del requisito RNF-07.
 
 \begin{lstlisting}[style=docker, caption={Prueba rápida del contrato con curl}, label={lst:curl}]
-# Login con usuario y contrasena (usuario de demostracion)
+# Login con usuario y contraseña (usuario de demostración)
 curl -c cookies.txt -u demo:demo1234 -X PUT "http://localhost:8000/api/authn"
 # Esquema enriquecido de una entidad
 curl -b cookies.txt http://localhost:8000/api/roles/schema.json
@@ -314,7 +314,7 @@ class Plant(FunctionalObject):
         primary_key=True,
     )
     species: Mapped[str | None]   = mapped_column(String(200))
-    latitude: Mapped[float | None]  = mapped_column(Float)   # -> input numerico
+    latitude: Mapped[float | None]  = mapped_column(Float)   # -> input numérico
     longitude: Mapped[float | None] = mapped_column(Float)
     planted_on: Mapped[date | None] = mapped_column(Date)    # -> datepicker
     health: Mapped[PlantHealth | None] = mapped_column(      # Enum -> select
@@ -341,7 +341,7 @@ class PlantsPlugin(UnibackPlugin):
     def get_model_modules(self):     # modelos a cargar (polimorfismo)
         return ["plugins.plants.models"]
 
-    def get_routers(self):           # routers FastAPI (p. ej. una factoria CRUD)
+    def get_routers(self):           # routers FastAPI (p. ej. una factoría CRUD)
         from plugins.plants.routers import router
         return [router]
 
@@ -359,9 +359,9 @@ comandos habituales son los del Algoritmo~\ref{lst:alembic}; la URL puede
 sobreescribirse con \texttt{UNIBACK\_\allowbreak DB\_\allowbreak URL}.
 
 \begin{lstlisting}[style=docker, caption={Comandos de migración con Alembic}, label={lst:alembic}]
-alembic upgrade head                              # aplicar hasta la ultima version
-alembic revision --autogenerate -m "descripcion"  # crear una nueva migracion
-alembic downgrade -1                              # revertir la ultima
+alembic upgrade head                              # aplicar hasta la última versión
+alembic revision --autogenerate -m "descripción"  # crear una nueva migración
+alembic downgrade -1                              # revertir la última
 \end{lstlisting}
 
 \subsection{Ejecución de las pruebas}
@@ -374,7 +374,7 @@ librería debe estar compilada, porque sus pruebas la importan ya empaquetada
 # Backend, dentro del despliegue
 docker exec uniback_web python -m pytest tests/
 
-# Frontend (libreria y aplicacion de demostracion)
+# Frontend (librería y aplicación de demostración)
 cd UniWorks/gui-components
 ng build ngt-gui
 ng test ngt-gui --watch=false --browsers=ChromeHeadless

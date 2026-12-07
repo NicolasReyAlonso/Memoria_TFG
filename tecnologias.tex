@@ -5,15 +5,15 @@
 \subsection{FastAPI y Pydantic}
 FastAPI~\cite{fastapi} es un \emph{framework} web asíncrono para Python que
 genera documentación OpenAPI~\cite{openapi} automáticamente y valida las entradas y salidas
-mediante Pydantic~\cite{pydantic}. La elección para este trabajo se origina en la base suministrada
-por el \gls{itc} y por la capacidad de generar \gls{jsonschema}.
+mediante Pydantic~\cite{pydantic}. La elección para este trabajo se debe a la base suministrada
+por el \gls{itc} y a la capacidad de generar \gls{jsonschema}.
 
 \subsection{SQLAlchemy 2 y Alembic}
 SQLAlchemy~\cite{sqlalchemy} es el ORM de referencia en Python. Su versión
 2 introduce la API tipada con \texttt{Mapped[...]} y \texttt{mapped\_column},
 que el framework aprovecha para inferir tipos al construir el esquema. Alembic
 gestiona las migraciones de esquema, imprescindible cuando el modelo de datos
-evoluciona: cada cambio se materializa en una \emph{revision} versionada y
+evoluciona: cada cambio se materializa en una revisión versionada y
 reproducible. De nuevo, la elección de SQLAlchemy se debe a la base proporcionada por el \gls{itc}.
 
 \subsection{SQLAlchemy-Continuum}
@@ -39,9 +39,9 @@ el cálculo de costes de infraestructura y la integración continua.
 \subsection{Carga de modelos de IA: LM Studio}
 LM Studio~\cite{lmstudio} es una herramienta de escritorio para la gestión de
 modelos de lenguaje. Permite la carga de modelos locales y remotos, la
-configuración de parámetros de inferencia y la evaluación de rendimiento. Se ha utilizado para cargar 
-y probar el modelo de lenguaje gemma 4 2b, que utiliza el proyecto como modelo para
-interactuar con el sistema.
+configuración de parámetros de inferencia y la evaluación de rendimiento. Se ha utilizado para cargar
+y probar el asistente del proyecto con varios modelos de la familia Gemma~4, desde el E2B en un
+portátil hasta el 12B en un equipo de escritorio; las capturas de esta memoria corresponden al E4B.
 
 \section{Tecnologías del frontend}
 

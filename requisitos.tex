@@ -17,7 +17,7 @@ Se identificaron los siguientes \gls{stakeholders}:
   \item \textbf{El \gls{jbvc}} como cliente del primer proyecto real
   construido con el framework: aporta el caso de uso que valida la genericidad.
   \item \textbf{El usuario final} de las aplicaciones: necesita una app fácil de usar,
-  funcional, con formularios y vistas correctas, validadas y coherentes y capacidades básicas de gestión.
+  funcional, con formularios y vistas correctos, validados y coherentes, así como capacidades básicas de gestión.
 \end{enumerate}
 
 \section{Requisitos funcionales}
@@ -185,7 +185,7 @@ incidencias. \\ \hline
   \item Al enviar, se invoca \texttt{EntityClient.create()} o \texttt{EntityClient.update()}.
   \item El backend valida con Pydantic y responde con el envoltorio.
 \end{enumerate} \\ \hline
-\textbf{Postcondición} & El registro queda escrito y versionado; las
+\textbf{Postcondición} & El registro queda guardado; las
 incidencias se muestran bajo el formulario. \\ \hline
 \textbf{Flujo alternativo} & Si el backend devuelve errores de validación
 Pydantic, el envoltorio los incluye como \texttt{issues} de tipo ERROR y el

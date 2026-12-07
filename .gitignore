@@ -18,3 +18,4 @@
 *.blg
 *.loa
 .vscode/
+.DS_Store

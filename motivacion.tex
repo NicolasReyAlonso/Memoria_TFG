@@ -88,11 +88,12 @@ pantallas y cuadros de mando), migraciones con Alembic y una aplicación
 FastAPI con siete \emph{routers}.
 
 Es importante ser preciso sobre lo que ya existía, para no atribuir a este TFG
-un mérito que no le corresponde, ni menospreciar el trabajo realizado en el presente
-trabajo. La base entregada \emph{ya incluía} un
+un mérito que no le corresponde, ni menospreciar la aportación
+realizada en este TFG. La base entregada \emph{ya incluía} un
 envoltorio de respuesta \texttt{Response\allowbreak Envelope}
-(\texttt{content}, \texttt{count}, \texttt{issues}) y una primera versión de la
-fábrica CRUD \texttt{make\_simple\_rest\_crud}, aplicada a unas 20 entidades.
+(\texttt{content}, \texttt{count}, \texttt{issues}) y una primera versión de las
+dos fábricas CRUD: \texttt{make\_simple\_rest\_crud}, aplicada a 20 entidades, y
+\texttt{make\_crudie\_rest\_crud}, aplicada a otras 7.
 Sin embargo, esa base presentaba carencias que son precisamente las que este
 trabajo aborda:
 
@@ -173,7 +174,7 @@ Acceso al backend & \texttt{BackendService}, 178 métodos a mano & Igual, movido
 \multicolumn{4}{|l|}{\textbf{Backend (\emph{uniback})}} \\ \hline
 Procedencia & Fuera del alcance & Entregado por el \gls{itc} & Ampliado en este TFG \\ \hline
 Ficheros \texttt{.py} / líneas & --- & 64 / $\approx$\,9\,960 & 128 / $\approx$\,17\,200 \\ \hline
-Entidades servidas por la fábrica CRUD & --- & $\approx$\,20 & 30 \\ \hline
+Entidades servidas por las fábricas CRUD & --- & 27 & 30 \\ \hline
 Descubrimiento de entidades & --- & No & Sí \\ \hline
 Pistas \texttt{x-*} en el esquema & --- & Ninguna & Sí \\ \hline
 Sistema de \emph{plugins} & --- & No & Sí \\ \hline
@@ -185,7 +186,7 @@ Pruebas automatizadas & --- & 2 ficheros / $\approx$\,130 líneas & 15 ficheros 
 El \gls{jbvc} es la institución de conservación e investigación botánica principal
  en Canarias. Sus necesidades --- catalogación de especies, gestión
 de colecciones, anotaciones de campo, jerarquías taxonómicas --- son un caso
-de uso ideal de un modelo de datos en evolución ya que el esquema crece y se ajusta
+de uso ideal para un modelo de datos en evolución ya que el esquema crece y se ajusta
 a medida que avanza la digitalización de sus fondos y los propios estándares en los que se
 definen los datos. La llegada de este nuevo proyecto fue, de hecho, lo que
 motivó ampliar el alcance más allá de las prácticas: tras consultarlo con mi
@@ -204,7 +205,7 @@ base del backend \gls{uniback}, desarrollada por el \gls{itc}. Lo que constituye
 la aportación de este Trabajo de Fin de Grado es todo lo que separa la Fase~1
 de la Fase~2: la homogeneización del contrato de comunicación, el descubrimiento
 de entidades, la capa cliente genérica, la generación de esquemas enriquecidos
-a partir del \gls{orm}, la generación dinámica de formularios y el desacople
+a partir del \gls{orm}, la generación dinámica de formularios y el desacoplamiento
 del dominio mediante \emph{plugins}.
 
 El desarrollo se encontraba, por tanto, en una fase intermedia y
@@ -247,8 +248,8 @@ las necesidades reales en cada momento.
 \subsection{Tareas iniciales}
 Se definieron las tareas iniciales a partir del análisis previo y del
 \emph{feedback} del \gls{itc}. Debido a la naturaleza evolutiva de la
-planificación, estas tareas llevaron a divergir ligeramente, en ocasiones, de la planificación inicial
-propuesta en el TFT01 y a elaborar una planificación más ajustada a las
+planificación, estas tareas hicieron que la planificación divergiera ligeramente,
+en ocasiones, de la inicial propuesta en el TFT01 y llevaron a elaborar una más ajustada a las
 necesidades reales, que se detalla en el capítulo de Desarrollo.
 
 \section{Objetivos}

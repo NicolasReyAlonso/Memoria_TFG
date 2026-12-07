@@ -3,10 +3,10 @@
 Para el desarrollo de este proyecto se ha optado por una metodología iterativa incremental, 
 siguiendo los principios de desarrollo ágil y permitiendo la adaptación del desarrollo a las 
 necesidades emergentes. Esta metodología se caracteriza por definir un número ``N'' de iteraciones 
-en las que se va entregando por cada una de ellas una versión más completa del proyecto~\cite{larman2004applying}.
+y en cada una de ellas se entrega una versión más completa del proyecto~\cite{larman2004applying}.
 
 Asimismo, no se consideró correcta la elección de otras metodologías ágiles como 
-``\gls{scrum}'' ya que a pesar de ser un trabajo colaborativo, la línea que se desarrolla 
+``\gls{scrum}'', ya que, a pesar de ser un trabajo colaborativo, la línea que se desarrolla 
 en este TFG era independiente.
 
 La \gls{iterinc} encaja especialmente bien con el problema de un modelo de
@@ -63,7 +63,7 @@ primera interconexión con el despliegue de UniBack.
 
 \subsubsection{Análisis}
 El primer paso que se tomó para el desarrollo fue contactar con el \gls{itc} para 
-obtener una idea más concreta de las necesidades inmediatas que se requieren de este proyecto. 
+obtener una idea más concreta de las necesidades inmediatas del proyecto. 
 Nótese que este desarrollo trata del framework que se va a utilizar para desarrollar la solución 
 del \gls{jbvc}, y no es la solución en sí. Sin embargo, se consideró necesaria la interacción con los 
 \gls{stakeholders} para concretar la extensión de la abstracción requerida del framework.
@@ -73,7 +73,7 @@ repositorios que se habían suministrado para el desarrollo del proyecto. Este p
 con la primera reunión con el \gls{jbvc} para concretar los requisitos funcionales y no funcionales.
 
 La primera reunión con el \gls{jbvc} se realizó el viernes 06 de febrero dentro del recinto del 
-Jardín Botánico. En esta reunión se concretaron los detalles y requisitos funcionales que se requieren, 
+Jardín Botánico. En esta reunión se concretaron los detalles y los requisitos funcionales necesarios, 
 así como las estructuras de datos ya existentes que requerirían de migración al nuevo sistema. 
 
 Debido a que el proyecto ya estaba empezado, se requirió de un análisis previo del código ya escrito.
@@ -84,7 +84,7 @@ Una vez observado el estado del desarrollo se destinó la segunda semana de febr
 a disponer de una base funcional y conectada entre los dos principales componentes en los que este TFG 
 está fundamentado. Dado que se considera más eficiente en la industria el empaquetado de 
 servidores/backends en \gls{docker}, y que los entornos de desarrollo que se trabajan en este proyecto 
-son diversos (Windows, macOS y Linux), se modificó ligeramente la base para que fuese posible ejecutarse en 
+son diversos (Windows, macOS y Linux), se modificó ligeramente la base para poder ejecutarla en
 su totalidad con ``docker compose'':
 
 \begin{lstlisting}[style=dockeryaml, caption={Docker Compose de la aplicación UniBack}, label={lst:dockercompose}]
@@ -176,8 +176,8 @@ ENV PYTHONPATH=/app/src
 CMD ["uvicorn","run_server:create_initialized_app","--factory","--host","0.0.0.0","--port","8000"]
 \end{lstlisting}
 
-Una vez ejecutado y probado este método de despliegue con \gls{curl} en dos equipos diferentes 
-con diferentes sistemas operativos y diferentes arquitecturas de CPU, se 
+Una vez ejecutado y probado este método de despliegue con \gls{curl} en dos equipos
+con sistemas operativos y arquitecturas de CPU diferentes, se 
 pasó a interconectar la librería \gls{ngtgl} con el nuevo despliegue de uniback.
 
 \subsubsection{Modelo de datos de partida}
@@ -211,6 +211,7 @@ colisiones cuando el framework convive con otras tablas en la misma base de
 datos.
 
 \subsubsection{Versionado e histórico con SQLAlchemy-Continuum}
+\label{sec:versionado}
 El requisito de histórico (RF-10) se apoya en \gls{continuum}, que ya venía
 configurado en la base entregada por el \gls{itc}: los modelos se marcan con
 \texttt{\_\_versioned\_\_} y el módulo \texttt{initializer} invoca
@@ -223,7 +224,7 @@ instrumentarlos y el histórico no está activo en la versión entregada.
 Invertir ese orden choca con una incompatibilidad de Continuum con el
 \texttt{polymorphic\_on} de SQLAlchemy~2.0, por lo que se mantuvo el orden
 heredado y se documentó en el código. Las migraciones de esquema
-se gestionan con Alembic, con un conjunto de \emph{revisions} versionadas en
+se gestionan con Alembic, con un conjunto de revisiones versionadas en
 el repositorio.
 
 \subsubsection{Punto de entrada e inicialización}
@@ -259,9 +260,10 @@ mediante un contrato uniforme, documentado en el repositorio en \texttt{UniWorks
 
 Conviene precisar el punto de partida de este incremento. La base entregada
 por el \gls{itc} (Fase~1, tabla~\ref{tab:fases}) \emph{ya contenía} una
-primera versión del envoltorio \texttt{Response\allowbreak Envelope} y de la
-fábrica \texttt{make\_\allowbreak simple\_\allowbreak rest\_\allowbreak crud},
-aplicada a una veintena de entidades. Lo que no existía --- y es lo que este
+primera versión del envoltorio \texttt{Response\allowbreak Envelope} y de las dos
+fábricas CRUD, \texttt{make\_\allowbreak simple\_\allowbreak rest\_\allowbreak crud} y
+\texttt{make\_\allowbreak crudie\_\allowbreak rest\_\allowbreak crud},
+aplicadas a 27 entidades. Lo que no existía --- y es lo que este
 incremento aporta --- es que ese contrato fuese \emph{universal}: los 37
 \emph{endpoints} escritos a mano seguían devolviendo formas heterogéneas, no
 había manejadores de error globales ni catálogo de códigos, las incidencias
@@ -348,8 +350,8 @@ códigos de estado HTTP definidos en el RFC~9110~\cite{rfc9110}.
 Para eliminar el \glslink{boilerplate}{código repetitivo} por entidad se consolidaron y generalizaron
 las fábricas
 \texttt{make\_\allowbreak simple\_\allowbreak rest\_\allowbreak crud} y \texttt{make\_\allowbreak crudie\_\allowbreak rest\_\allowbreak crud},
-partiendo de la primera versión de la primera de ellas que la empresa ya había
-esbozado y extendiéndolas hasta cubrir las 30 entidades que el sistema expone. Cada
+partiendo de la primera versión de ambas, incluida en la base del \gls{itc}, y ampliándolas con la escritura por lotes, el registro de entidades y el ETag del esquema.
+El sistema expone con ellas 30 entidades: las 27 de la base y tres de los \emph{plugins} de demostración. Cada
 entidad expuesta a través de ellas ofrece automáticamente la misma batería de
 operaciones: listado con filtros, obtención por identificador, creación,
 actualización, borrado (\emph{soft} o duro) y publicación de su
@@ -853,7 +855,7 @@ services:
       - traefik.http.routers.core.rule=PathPrefix(`/api/`) || PathPrefix(`/`)
       - traefik.http.routers.core.priority=1
 
-  auth_node:                                    # mismo patron que "web"; cambia:
+  auth_node:                                    # mismo patrón que "web"; cambia:
     environment: [ ..., UNIBACK_NODE_TYPE=auth ]
     labels:
       - traefik.http.routers.auth.rule=PathPrefix(`/api/authn`) || ... || PathPrefix(`/api/acl`)
@@ -863,7 +865,7 @@ services:
   # files_node        NODE_TYPE=files         rule: /api/files || /api/file_stores
   # annotations_node  NODE_TYPE=annotations   rule: /api/annotations || /api/relationships ...
 
-  assistant_node:                               # mismo patron + proveedor LLM
+  assistant_node:                               # mismo patrón + proveedor LLM
     environment:
       - UNIBACK_NODE_TYPE=assistant
       - UNIBACK_ASSISTANT_ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}

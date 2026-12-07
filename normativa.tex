@@ -10,11 +10,11 @@ la Ley Orgánica 3/2018 de Protección de Datos Personales y Garantía de los
 Derechos Digitales (LOPDGDD).
 
 Las decisiones de diseño relevantes para este cumplimiento son: la
-autenticación delega la verificación de credenciales en un proveedor externo
-(Firebase) mediante verificación de \emph{token}, evitando almacenar
-contraseñas; el modo de \emph{login} local existe únicamente para desarrollo y
-no debe habilitarse en producción (RNF-07); el versionado con \gls{continuum}
-mantiene un histórico de cambios que, en un despliegue real, debe acompañarse
+autenticación puede delegarse en un proveedor externo (Firebase), del que solo
+se verifica el \emph{token}; el proveedor propio de usuario y contraseña guarda
+únicamente el \emph{hash} bcrypt, nunca la contraseña en claro; el modo de \emph{login} local existe únicamente para desarrollo y
+no debe habilitarse en producción (RNF-07); el histórico de
+cambios (RF-10), cuando se active, deberá acompañarse
 de políticas de retención y del derecho de supresión; y el modelo de
 autorización basado en roles y ACL permite implementar el principio de mínimo
 privilegio sobre los datos.

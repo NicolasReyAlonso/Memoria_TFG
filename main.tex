@@ -25,6 +25,7 @@
         basicstyle=\fontsize{7}{11}\ttfamily,
         language=Java,
         captionpos=b,
+        literate={é}{{\'e}}1 {í}{{\'i}}1 {ú}{{\'u}}1,
 }
 
 \usepackage{titlesec}
@@ -38,6 +39,13 @@
 \titlespacing*{\subsection}{0pt}{2.6ex plus .8ex minus .2ex}{1.2ex plus .2ex}
 \titlespacing*{\subsubsection}{0pt}{2.6ex plus .8ex minus .2ex}{1.2ex plus .2ex}
 
+% Números de dos cifras en los índices: más ancho para que no se peguen al título.
+\makeatletter
+\patchcmd{\l@chapter}{1.5em}{2em}{}{\PackageWarning{memoria}{l@chapter sin parchear}}
+\renewcommand*\l@section{\@dottedtocline{1}{2em}{2.6em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{4.6em}{3.9em}}
+\renewcommand*\l@lstlisting[2]{\@dottedtocline{1}{1.5em}{3.1em}{#1}{#2}}
+\makeatother
 \urlstyle{same}
 \title{Framework Backend–Frontend para el desarrollo rápido de proyectos apoyado en un modelo de datos en evolución: aplicación a los proyectos con el Jardín Botánico Viera y Clavijo}
 \author{Nicolás Rey Alonso}
