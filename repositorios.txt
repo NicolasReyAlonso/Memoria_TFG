@@ -73,7 +73,7 @@ Frontend en Angular, con la librería de componentes ngt-gui y una aplicación d
 demostración. Extraje la librería de la aplicación web del proyecto
 NextGenDem durante mis prácticas de empresa en el ITC, entre octubre y
 diciembre de 2025. Ese trabajo es anterior al TFT y no forma parte de él. Sin embargo,
-Si trabajé sobre este repo cuando empecé el TFT.
+sí trabajé sobre este repositorio al empezar el TFT.
 
 Sobre esa librería, el TFT añadió en este repositorio el cliente genérico para
 comunicarse con el backend, los formularios dinámicos generados a partir de los

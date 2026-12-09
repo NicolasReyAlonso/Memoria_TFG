@@ -136,9 +136,10 @@ arrancado con el plugin de \emph{uniback} configurado. \\ \hline
 \textbf{Postcondición} & La entidad queda disponible como recurso REST; su
 esquema se publica en \texttt{/<entidad>/schema.json} y aparece en el endpoint
 de descubrimiento. \\ \hline
-\textbf{Flujo alternativo} & Si el modelo contiene tipos no soportados o
-anotaciones inválidas, el framework lanza un error descriptivo en tiempo de
-arranque antes de exponer ningún endpoint. \\ \hline
+\textbf{Flujo alternativo} & Si una columna es de un tipo sin equivalente
+conocido, el framework no falla: la publica como campo genérico, que el
+desarrollador puede ajustar con un \emph{override} manual
+(\texttt{column.info["ui"]}). \\ \hline
 \end{tabular}
 \end{table}
 
@@ -189,8 +190,7 @@ incidencias. \\ \hline
 incidencias se muestran bajo el formulario. \\ \hline
 \textbf{Flujo alternativo} & Si el backend devuelve errores de validación
 Pydantic, el envoltorio los incluye como \texttt{issues} de tipo ERROR y el
-formulario los muestra bajo los campos correspondientes sin perder los datos
-introducidos. \\ \hline
+componente los muestra bajo el formulario sin perder los datos introducidos. \\ \hline
 \end{tabular}
 \end{table}
 
